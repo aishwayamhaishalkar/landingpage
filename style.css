@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #89f7fe, #66a6ff);
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.content h1 {
+  font-size: 3rem;
+  animation: fadeInDown 1.5s ease;
+}
+
+.content p {
+  margin: 20px 0;
+  font-size: 1.2rem;
+  animation: fadeInUp 2s ease;
+}
+
+.btn {
+  text-decoration: none;
+  background: white;
+  color: #0077ff;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: transform 0.3s;
+  animation: bounceIn 2.5s ease;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* Animation effects */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  80% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* Background animation */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 10%, transparent 10.01%) repeat;
+  background-size: 50px 50px;
+  animation: move 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes move {
+  from { transform: translate(0, 0); }
+  to { transform: translate(50px, 50px); }
+}
+
+.content {
+  z-index: 1;
+}
